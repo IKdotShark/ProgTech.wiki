@@ -1,5 +1,5 @@
 # RUS
-## Arr_list
+## Класс Arr_list
 ### Функции
 1. **Конструктор `Arr_list()`**:
     - Тип доступа: `public`
@@ -38,7 +38,7 @@
     - Эта переменная хранит текущую емкость списка, то есть максимальное количество элементов, которые могут быть хранены в текущем массиве `buffer`. Когда количество элементов в списке достигает `fuller`, массив `buffer` расширяется для увеличения емкости с помощью `Expand`. Значение `fuller` увеличивается в два раза при расширении списка для оптимизации производительности.
 Эти переменные вместе обеспечивают базовую структуру и функциональность динамического массива, позволяя добавлять, удалять, вставлять и получать элементы списка. Данные переменные имеют тип `private`, так как нам они требуются только внутри данного класса. Переменные `count` и `fuller` контролируют размер и емкость списка, а массив `buffer` фактически хранит данные элементов.
 
-## Arr_chain_list
+## Класс Arr_chain_list
 ## Функции
 1. **Конструктор `Arr_chain_list()`**:
     - Тип доступа: `public`
@@ -102,7 +102,7 @@
 ---
 
 # ENG
-## Arr_list
+## Class Arr_list
 ### Features
 1. **Constructor `Arr_list()`**:
      - Access type: `public`
@@ -141,7 +141,7 @@ In general, all functions of the `Arr_list` class have `public` accessibility, w
      - This variable stores the current capacity of the list, that is, the maximum number of elements that can be stored in the current `buffer` array. When the number of elements in the list reaches `fuller`, the `buffer` array is expanded to increase capacity using `Expand`. The value of `fuller` is doubled as the list expands to optimize performance.
 These variables together provide the basic structure and functionality of a dynamic array, allowing you to add, remove, insert, and retrieve list elements. These variables are of type `private`, since we only need them within this class. The `count` and `fuller` variables control the size and capacity of the list, and the `buffer` array actually stores the element data.
 
-## Arr_chain_list
+## Class Arr_chain_list
 ## Functions
 1. **Constructor `Arr_chain_list()`**:
      - Access type: `public`
