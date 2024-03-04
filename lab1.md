@@ -1,4 +1,4 @@
-# RUS
+# RU description
 ## Класс Arr_list
 ### Функции
 1. **Конструктор `Arr_list()`**:
@@ -101,7 +101,7 @@
 
 ---
 
-# ENG
+# ENG description
 ## Class Arr_list
 ### Features
 1. **Constructor `Arr_list()`**:
