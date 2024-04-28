@@ -223,11 +223,62 @@ public void LoadFromFile(string fileName)
 }
 ```
 ### Интерфейсы
+Интерфейсы в C# - это как договор, который говорит классам, какие методы они должны иметь, чтобы работать вместе, подобно тому, как каждый участник группового проекта знает, какую часть работы ему нужно выполнить. В C#, интерфейсы представляют собой контракты, определяющие набор методов и свойств, которые класс должен реализовать. Они определяют абстрактный тип данных, не содержащий реализации методов.
+
+Интерфейсы в C# нужны для решения нескольких задач:
+
+1. Реализация полиморфизма: Интерфейсы позволяют вам определить общие методы, которые должны быть реализованы различными классами, независимо от их конкретной реализации. Это основа полиморфизма, позволяющая взаимозаменять объекты различных классов с общим интерфейсом.
+2. Сокрытие реализации: Интерфейсы позволяют скрыть детали реализации класса, предоставляя только публичный контракт (набор методов и свойств). Это упрощает процесс использования классов другими разработчиками.
+3. Обеспечение гибкости: Использование интерфейсов делает ваш код более гибким, поскольку классы могут реализовывать несколько интерфейсов одновременно. Это позволяет создавать более сложные иерархии объектов и компонентов.
+4. Стандартизация: Интерфейсы также используются для создания стандартов в программировании. Они определяют общие методы, которые классы должны реализовать, что способствует более структурированной и понятной разработке.
 
 ### `Icomparable`
+Интерфейс `IComparable` в C# предоставляет метод для сравнения текущего объекта с другим объектом того же типа. Он нужен для сравнения объектов и определения их относительного порядка, что полезно, например, при сортировке элементов в коллекциях.
 
+Интерфейс `IComparable` в C# определяет метод `CompareTo()`, который позволяет сравнивать текущий объект с другим объектом того же типа. Этот метод возвращает целое число, которое указывает отношение порядка между двумя объектами:
+* Отрицательное число, если текущий объект меньше объекта, с которым он сравнивается.
+* Ноль, если текущий объект равен объекту, с которым он сравнивается.
+* Положительное число, если текущий объект больше объекта, с которым он сравнивается.
+Интерфейс `IComparable` полезен для реализации сравнения объектов в вашем собственном классе. Например, если у вас есть класс, представляющий структуру данных, которую вы хотите сравнивать и сортировать, вы можете реализовать интерфейс `IComparable` в этом классе, чтобы определить, какие объекты являются "меньше", "равны" или "больше" других.
 
+Использование интерфейса `IComparable` позволяет легко сортировать объекты в коллекциях, таких как массивы, списки и древовидные структуры данных. Когда объекты реализуют `IComparable`, вы можете использовать методы сортировки, такие как `Array.Sort()` или `List.Sort()`\, чтобы автоматически сортировать эти объекты в соответствии с их естественным порядком.
+
+```cs
+using System;
+
+class Person : IComparable<Person>
+{
+    public string Name { get; set; }
+    public int Age { get; set; }
+
+    public int CompareTo(Person other)
+    {
+        // Сравнение по возрасту
+        return this.Age.CompareTo(other.Age);
+    }
+}
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Person[] people = {
+            new Person { Name = "Alice", Age = 25 },
+            new Person { Name = "Bob", Age = 30 },
+            new Person { Name = "Charlie", Age = 20 }
+        };
+
+        Array.Sort(people);
+
+        foreach (var person in people)
+        {
+            Console.WriteLine($"{person.Name} - {person.Age} years old");
+        }
+    }
+}
+```
 ---
+В этом примере класс Person реализует интерфейс `IComparable<Person>`, чтобы объекты Person могли быть сравнимы между собой на основе их возраста. После этого массив people сортируется с использованием метода `Array.Sort()`, и объекты выводятся на экран в возрастающем порядке.
 
 # Eng Theory
 ## lab2
@@ -337,7 +388,7 @@ animal.MakeSound(); // Outputs the sounds of each animal
 }
 }
 ```
-##lab3
+## lab3
 ### Events `events`
 In a programming language, they are a mechanism that allows objects to notify other objects about the occurrence of an event. They are used to implement the alert or notification model in a program.
 
@@ -452,5 +503,59 @@ public void LoadFromFile(string fileName)
 }
 ```
 ### Interfaces
+Interfaces in C# are like a contract that tells classes what methods they need to have in order to work together, just as each participant in a group project knows what part of the work they need to do. In C#, interfaces are contracts that define a set of methods and properties that a class must implement. They define an abstract data type that does not contain method implementations.
+
+Interfaces in C# are needed to solve several tasks:
+
+1. Implementation of polymorphism: Interfaces allow you to define common methods that should be implemented by different classes, regardless of their specific implementation. This is the basis of polymorphism, which allows you to replace objects of different classes with a common interface.
+2. Hiding the implementation: Interfaces allow you to hide the implementation details of a class by providing only a public contract (a set of methods and properties). This simplifies the process of using classes by other developers.
+3. Providing flexibility: Using interfaces makes your code more flexible because classes can implement multiple interfaces at the same time. This allows you to create more complex hierarchies of objects and components.
+4. Standardization: Interfaces are also used to create standards in programming. They define common methods that classes should implement, which contributes to a more structured and understandable development.
 
 ### `Icomparable`
+The `IComparable` interface in C# provides a method for comparing the current object with another object of the same type. It is needed to compare objects and determine their relative order, which is useful, for example, when sorting items in collections.
+
+The `IComparable` interface in C# defines the `compareTo()` method, which allows you to compare the current object with another object of the same type. This method returns an integer that indicates the order relation between two objects:
+* A negative number if the current object is smaller than the object it is being compared to.
+* Zero if the current object is equal to the object it is being compared to.
+* A positive number if the current object is larger than the object it is being compared to.
+The `IComparable` interface is useful for implementing object comparison in your own class. For example, if you have a class representing a data structure that you want to compare and sort, you can implement the `IComparable` interface in this class to determine which objects are "less", "equal" or "greater" than others.
+
+Using the `IComparable` interface makes it easy to sort objects in collections such as arrays, lists, and tree data structures. When objects implement `IComparable`, you can use sorting methods such as `Array.Sort()` or `List.Sort()'\ to automatically sort these objects according to their natural order.
+
+```cs
+using System;
+
+class Person : IComparable<Person>
+{
+    public string Name { get; set; }
+    public int Age { get; set; }
+
+    public int CompareTo(Person other)
+    {
+// Age comparison
+        return this.Age.CompareTo(other.Age);
+    }
+}
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        Person[] people = {
+            new Person { Name = "Alice", Age = 25 },
+            new Person { Name = "Bob", Age = 30 },
+            new Person { Name = "Charlie", Age = 20 }
+        };
+
+        Array.Sort(people);
+
+        foreach (var person in people)
+        {
+            Console.WriteLine($"{person.Name} - {person.Age} years old");
+        }
+    }
+}
+```
+---
+In this example, the Person class implements the `IComparable<Person>` interface so that Person objects can be compared based on their age. After that, the people array is sorted using the `Array.Sort()` method, and the objects are displayed in ascending order.
